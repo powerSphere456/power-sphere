@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta name="google-site-verification" content="jXYk8yK3-FbWzbiS9_T05HH6Vmk-Iw6xiFTJhB1vTF4" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POWER SPHERE — Temporada 1: La Saga de la Esfera del Destino</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0c10',
+            surface: '#11151d',
+            surface2: '#171c27',
+            cyanpulse: '#00d4ff',
+            crimsonflare: '#ff2a4b',
+          },
+          fontFamily: {
+            display: ['Chakra Petch', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Estilo visual oscuro con acentos shonen y textura sutil de viñeta */
+    body {
+      background-color: #0a0c10;
+      color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+
+    .manga-grid-bg {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 212, 255, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(255, 42, 75, 0.12), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    .speed-lines {
+      background: repeating-linear-gradient(
+        -55deg,
+        rgba(0, 212, 255, 0.05) 0px,
+        rgba(0, 212, 255, 0.05) 2px,
+        transparent 2px,
+        transparent 14px
+      );
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.25);
+    }
+
+    .glow-crimson {
+      box-shadow: 0 0 24px rgba(255, 42, 75, 0.25);
+    }
+
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0c10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232a3a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00d4ff;
+    }
+  </style>
+</head>
+<body class="manga-grid-bg min-h-screen flex flex-col selection:bg-cyanpulse selection:text-obsidian">
+
+  <!-- Barra de navegación superior -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyanpulse to-crimsonflare p-[1.5px] shrink-0">
+          <span class="w-full h-full bg-obsidian rounded-[6px] flex items-center justify-center font-display font-bold text-sm text-cyanpulse">
+            PS
+          </span>
+        </span>
+        <span class="font-display font-bold tracking-wider text-base sm:text-lg text-white truncate">
+          POWER SPHERE
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#personajes" class="hover:text-cyanpulse transition-colors">Personajes</a>
+        <a href="#capitulos" class="hover:text-cyanpulse transition-colors">Capítulos</a>
+        <button id="openNewChapterNavBtn" type="button" class="hover:text-crimsonflare transition-colors cursor-pointer">
+          + Nuevo Capítulo
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          id="openNewChapterMobileBtn"
+          type="button"
+          class="md:hidden px-3 py-2 rounded-xl bg-surface2 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition active:scale-95"
+        >
+          + Cap
+        </button>
+        <a
+          href="https://www.youtube.com/@Power-Sphere0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl bg-crimsonflare hover:bg-crimsonflare/90 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 glow-crimson transition active:scale-95"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span>@Power-Sphere0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Sección Hero Principal -->
+    <section id="inicio" class="relative overflow-hidden border-b border-white/10">
+      <div class="speed-lines absolute inset-0 pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface2 border border-cyanpulse/30 text-cyanpulse text-xs font-semibold tracking-wide uppercase">
+              <span>Temporada 1</span>
+              <span class="text-white/30">•</span>
+              <span>La Saga de la Esfera del Destino</span>
+            </div>
+
+            <h1 class="font-display font-bold italic uppercase tracking-tight text-4xl sm:text-6xl lg:text-7xl leading-none text-white">
+              POWER
+              <span class="block bg-gradient-to-r from-cyanpulse via-white to-crimsonflare bg-clip-text text-transparent">
+                SPHERE
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl">
+              Sin niveles de poder inflados ni excusas: aquí cada golpe pesa de verdad. Batallas de alto riesgo que arrancan en las calles eléctricas de <span class="text-cyanpulse font-semibold">Cipher City</span> y escalan hacia un choque total por la Esfera del Destino.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+              <button
+                id="heroReadFirstBtn"
+                type="button"
+                class="px-5 py-3 rounded-2xl bg-cyanpulse hover:bg-cyanpulse/90 text-obsidian font-display font-bold uppercase tracking-wide text-sm sm:text-base glow-cyan transition active:scale-95 cursor-pointer"
+              >
+                Leer Capítulo 1
+              </button>
+
+              <a
+                href="https://www.youtube.com/@Power-Sphere0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-2xl bg-surface2 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base flex items-center gap-2 transition active:scale-95"
+              >
+                <span>Canal de YouTube @Power-Sphere0</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta Destacada de Arco Inicial -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-surface/90 border border-white/10 p-5 sm:p-6 shadow-2xl space-y-4">
+              <div class="flex items-center justify-between text-xs uppercase tracking-wider text-gray-400 font-semibold">
+                <span>Arco Inicial</span>
+                <span class="px-2.5 py-1 rounded-full bg-cyanpulse/15 text-cyanpulse border border-cyanpulse/30">
+                  Cipher City
+                </span>
+              </div>
+
+              <div class="rounded-2xl bg-obsidian border border-white/10 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-lg text-white">Esfera del Destino</span>
+                  <span class="text-xs font-semibold text-crimsonflare">Riesgo Máximo</span>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  Un artefacto codiciado en Cipher City desata enfrentamientos directos donde la estrategia, el impulso y la resistencia definen quién queda en pie.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-2xl bg-surface2 p-3 border border-white/5">
+                  <div class="font-display font-bold text-xl text-cyanpulse">T1</div>
+                  <div class="text-[11px] text-gray-400 mt-0.5">Temporada</div>
+                </div>
+                <div class="rounded-2xl bg-surface2 p-3 border border-white/5">
+                  <div id="heroChapterCount" class="font-display font-bold text-xl text-white">3</div>
+                  <div class="text-[11px] text-gray-400 mt-0.5">Capítulos</div>
+                </div>
+                <div class="rounded-2xl bg-surface2 p-3 border border-white/5">
+                  <div class="font-display font-bold text-xl text-crimsonflare">0</div>
+                  <div class="text-[11px] text-gray-400 mt-0.5">Niveles Ficticios</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Personajes -->
+    <section id="personajes" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-cyanpulse">Elenco Principal</span>
+          <h2 class="font-display font-bold uppercase text-2xl sm:text-4xl text-white mt-1">
+            Personajes de Power Sphere
+          </h2>
+        </div>
+        <p class="text-sm text-gray-400 max-w-md">
+          Diseños visuales consistentes con paletas definidas y detalles clave sin alteraciones.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Spilam -->
+        <article class="group rounded-3xl bg-surface border border-white/10 hover:border-cyanpulse/50 overflow-hidden flex flex-col transition duration-300">
+          <div class="relative aspect-[4/3] bg-surface2 overflow-hidden">
+            <img
+              id="spilamArtworkImg"
+              src="1796354654693.jpg"
+              onerror="this.onerror=null;this.src='1796354654693.jpg';"
+              alt="Spilam — Protagonista de temática azul con cabeza cúbica negra y ojos cian"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-obsidian/85 text-cyanpulse border border-cyanpulse/30">
+              Protagonista
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white">Spilam</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-cyanpulse mt-0.5">
+                Energía Azul • Cabeza Cúbica
+              </p>
+              <p class="text-sm text-gray-300 mt-2.5 leading-relaxed">
+                Protagonista de estética azul con cabeza cúbica negra, ojos cian brillantes, traje negro con patrones y cinturón cian, guantes cian y botas sin cordones.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10 text-[11px] text-gray-400">
+              <span class="px-2 py-1 rounded-lg bg-surface2">Traje negro + cian</span>
+              <span class="px-2 py-1 rounded-lg bg-surface2">Botas sin cordones</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Synapse -->
+        <article class="group rounded-3xl bg-surface border border-white/10 hover:border-crimsonflare/50 overflow-hidden flex flex-col transition duration-300">
+          <div class="relative aspect-[4/3] bg-surface2 overflow-hidden">
+            <img
+              id="synapseArtworkImg"
+              src="13.jpg"
+              onerror="this.style.display='none'"
+              alt="Synapse — Personaje de cabeza cúbica con ojos rojos y sonrisa afilada"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-obsidian/85 text-crimsonflare border border-crimsonflare/30">
+              Rival T1–T2 / Aliado T3+
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white">Synapse</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-crimsonflare mt-0.5">
+                Ojos Rojos • Sonrisa Afilada
+              </p>
+              <p class="text-sm text-gray-300 mt-2.5 leading-relaxed">
+                Personaje de cabeza cúbica con ojos rojos y sonrisa afilada, traje negro con patrones carmesí, acentos cian, guantes y botas sin cordones. Villano en T1 y T2; aliado desde la T3.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10 text-[11px] text-gray-400">
+              <span class="px-2 py-1 rounded-lg bg-surface2">Negro + carmesí + cian</span>
+              <span class="px-2 py-1 rounded-lg bg-surface2">Botas sin cordones</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Moira -->
+        <article class="group rounded-3xl bg-surface border border-white/10 hover:border-purple-400/50 overflow-hidden flex flex-col transition duration-300">
+          <div class="relative aspect-[4/3] bg-surface2 overflow-hidden">
+            <img
+              src="image_bdb02919.jpg"
+              onerror="this.onerror=null;this.src='image_bdb02919.jpg';"
+              alt="Moira — Antagonista femenina popular entre los fans de Power Sphere"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-obsidian/85 text-purple-300 border border-purple-400/30">
+              Favorita del Público
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white">Moira</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-purple-300 mt-0.5">
+                Antagonista • Presencia Dominante
+              </p>
+              <p class="text-sm text-gray-300 mt-2.5 leading-relaxed">
+                Antagonista femenina de Power Sphere que se ha ganado rápidamente el favoritismo de la comunidad y los seguidores del canal.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10 text-[11px] text-gray-400">
+              <span class="px-2 py-1 rounded-lg bg-surface2">Alta popularidad</span>
+              <span class="px-2 py-1 rounded-lg bg-surface2">Amenaza clave</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Villano Acorazado -->
+        <article class="group rounded-3xl bg-surface border border-white/10 hover:border-sky-300/50 overflow-hidden flex flex-col transition duration-300">
+          <div class="relative aspect-[4/3] bg-surface2 overflow-hidden">
+            <img
+              src="1796366765817.jpg"
+              onerror="this.onerror=null;this.src='1796366765817.jpg';"
+              alt="Villano Acorazado — Armadura táctica negra y gris con ojos celestes brillantes"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-obsidian/85 text-sky-300 border border-sky-400/30">
+              Armadura Táctica
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white">Villano Acorazado</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-sky-300 mt-0.5">
+                Negro y Gris • Ojos Celestes
+              </p>
+              <p class="text-sm text-gray-300 mt-2.5 leading-relaxed">
+                Portador de armadura táctica en tonos negro y gris oscuro con ojos celestes brillantes; diseño limpio y contundente sin detalles fuera de paleta.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10 text-[11px] text-gray-400">
+              <span class="px-2 py-1 rounded-lg bg-surface2">Negro y gris táctico</span>
+              <span class="px-2 py-1 rounded-lg bg-surface2">Ojos celestes</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección de Capítulos -->
+    <section id="capitulos" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-crimsonflare">Temporada 1</span>
+          <h2 class="font-display font-bold uppercase text-2xl sm:text-4xl text-white mt-1">
+            Capítulos y Visor Interactivo
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="addChapterBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-crimsonflare hover:bg-crimsonflare/90 text-white text-sm font-semibold flex items-center gap-2 glow-crimson transition active:scale-95 cursor-pointer"
+          >
+            <span>+ Agregar Capítulo</span>
+          </button>
+          <button
+            id="resetChaptersBtn"
+            type="button"
+            class="px-3.5 py-2.5 rounded-2xl bg-surface2 hover:bg-white/10 border border-white/10 text-xs font-medium text-gray-300 transition active:scale-95 cursor-pointer"
+          >
+            Restaurar Base
+          </button>
+        </div>
+      </div>
+
+      <!-- Aviso de estado / notificaciones en pantalla -->
+      <div id="statusBanner" class="hidden mb-6 rounded-2xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3">
+        <span id="statusBannerText"></span>
+        <button id="closeStatusBannerBtn" type="button" class="text-xs opacity-75 hover:opacity-100 cursor-pointer">Cerrar</button>
+      </div>
+
+      <!-- Lista de capítulos -->
+      <div id="chaptersList" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-white/10 bg-surface/60 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+      <div>
+        <span class="font-display font-bold text-white">POWER SPHERE</span> — Temporada 1: La Saga de la Esfera del Destino
+      </div>
+      <a
+        href="https://www.youtube.com/@Power-Sphere0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-cyanpulse hover:underline font-medium"
+      >
+        YouTube: @Power-Sphere0
+      </a>
+    </div>
+  </footer>
+
+  <!-- Modal Lector Interactivo de Páginas de Manga -->
+  <div
+    id="readerModal"
+    class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-md flex flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="readerChapterTitle"
+  >
+    <!-- Cabecera del lector -->
+    <div class="border-b border-white/10 bg-surface px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span id="readerSeasonBadge" class="text-[11px] font-bold uppercase tracking-wider text-cyanpulse">
+          Temporada 1
+        </span>
+        <h3 id="readerChapterTitle" class="font-display font-bold text-base sm:text-xl text-white truncate">
+          Capítulo
+        </h3>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label
+          for="uploadPagesInput"
+          class="px-3.5 py-2 rounded-xl bg-cyanpulse hover:bg-cyanpulse/90 text-obsidian text-xs sm:text-sm font-bold cursor-pointer transition active:scale-95"
+        >
+          Subir Páginas
+        </label>
+        <input
+          id="uploadPagesInput"
+          type="file"
+          accept="image/*"
+          multiple
+          class="hidden"
+        />
+
+        <button
+          id="toggleFitModeBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-surface2 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-gray-200 transition active:scale-95 cursor-pointer"
+        >
+          Ajuste: Ancho
+        </button>
+
+        <button
+          id="closeReaderBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-crimsonflare/20 hover:bg-crimsonflare/30 border border-crimsonflare/40 text-crimsonflare text-xs sm:text-sm font-bold transition active:scale-95 cursor-pointer"
+        >
+          Cerrar ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Área principal de visualización -->
+    <div id="readerScrollArea" class="flex-1 overflow-y-auto px-3 sm:px-6 py-6 flex flex-col items-center justify-start gap-4">
+      <div id="readerPageContainer" class="w-full flex flex-col items-center">
+        <img
+          id="readerPageImg"
+          src=""
+          onerror="this.onerror=null;this.src='https://placehold.co/800x1150/11151d/00d4ff?text=PAGINA+NO+DISPONIBLE';"
+          alt="Página de manga"
+          class="rounded-2xl border border-white/10 shadow-2xl transition-all duration-200 max-w-2xl w-full h-auto"
+        />
+      </div>
+
+      <p id="readerPageCaption" class="text-xs sm:text-sm text-gray-400 text-center max-w-xl"></p>
+    </div>
+
+    <!-- Controles inferiores de navegación de páginas -->
+    <div class="border-t border-white/10 bg-surface px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button
+        id="prevPageBtn"
+        type="button"
+        class="px-4 py-2.5 rounded-xl bg-surface2 hover:bg-white/10 disabled:opacity-40 disabled:pointer-events-none border border-white/10 text-xs sm:text-sm font-semibold text-white transition active:scale-95 cursor-pointer"
+      >
+        ← Anterior
+      </button>
+
+      <div class="text-center">
+        <span id="pageIndicator" class="font-display font-bold text-sm sm:text-base text-cyanpulse">
+          Página 1 / 1
+        </span>
+        <div class="text-[11px] text-gray-400 hidden sm:block">
+          Usa las flechas del teclado o desliza para cambiar de página
+        </div>
+      </div>
+
+      <button
+        id="nextPageBtn"
+        type="button"
+        class="px-4 py-2.5 rounded-xl bg-surface2 hover:bg-white/10 disabled:opacity-40 disabled:pointer-events-none border border-white/10 text-xs sm:text-sm font-semibold text-white transition active:scale-95 cursor-pointer"
+      >
+        Siguiente →
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal para Crear Nuevo Capítulo -->
+  <div
+    id="newChapterModal"
+    class="fixed inset-0 z-50 hidden bg-obsidian/90 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="newChapterModalTitle"
+  >
+    <div class="w-full max-w-lg rounded-3xl bg-surface border border-white/15 p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 id="newChapterModalTitle" class="font-display font-bold text-xl sm:text-2xl text-white uppercase">
+          Nuevo Capítulo — Temporada 1
+        </h3>
+        <button
+          id="closeNewChapterModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-surface2 hover:bg-white/10 text-gray-300 flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="newChapterForm" class="space-y-4">
+        <div>
+          <label for="chapterTitleInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+            Título del Capítulo *
+          </label>
+          <input
+            id="chapterTitleInput"
+            type="text"
+            required
+            placeholder="Ej. Capítulo 4: Chispa en Kore Citadel"
+            class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-cyanpulse focus:outline-none px-4 py-2.5 text-sm text-white"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="chapterStatusSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+              Estado
+            </label>
+            <select
+              id="chapterStatusSelect"
+              class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-cyanpulse focus:outline-none px-3.5 py-2.5 text-sm text-white"
+            >
+              <option value="Publicado">Publicado</option>
+              <option value="En progreso">En progreso</option>
+              <option value="Próximamente">Próximamente</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="chapterSamplePagesInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+              Páginas de muestra iniciales
+            </label>
+            <input
+              id="chapterSamplePagesInput"
+              type="number"
+              min="1"
+              max="12"
+              value="3"
+              class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-cyanpulse focus:outline-none px-3.5 py-2.5 text-sm text-white"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="chapterSummaryInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+            Sinopsis / Resumen *
+          </label>
+          <textarea
+            id="chapterSummaryInput"
+            rows="3"
+            required
+            placeholder="Describe qué ocurre en este capítulo de POWER SPHERE..."
+            class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-cyanpulse focus:outline-none px-4 py-2.5 text-sm text-white resize-none"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            id="cancelNewChapterBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-surface2 hover:bg-white/10 text-sm font-medium text-gray-300 cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-cyanpulse hover:bg-cyanpulse/90 text-obsidian text-sm font-bold cursor-pointer"
+          >
+            Guardar Capítulo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'power_sphere_t1_chapters_v2';
+
+      /**
+       * Genera páginas de muestra limpias con marcadores visuales para cada capítulo.
+       */
+      function createSamplePages(chapterTitle, count, accentHex) {
+        const cleanAccent = (accentHex || '00d4ff').replace('#', '');
+        const pages = [];
+        for (let i = 1; i <= count; i++) {
+          const encodedTitle = encodeURIComponent(`${chapterTitle} — PÁG ${i}`);
+          pages.push({
+            id: `sample-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+            src: `https://placehold.co/800x1150/11151d/${cleanAccent}?text=${encodedTitle}`,
+            caption: `Página ${i} de ${count} (${chapterTitle}) — Puedes subir tus propias páginas desde "Subir Páginas".`,
+          });
+        }
+        return pages;
+      }
+
+      /**
+       * Capítulos iniciales de la Temporada 1: La Saga de la Esfera del Destino.
+       */
+      function getDefaultChapters() {
+        const cap1Pages = createSamplePages('CAP. 1: CIPHER CITY', 3, '00d4ff');
+        cap1Pages[0] = {
+          id: 'cap-1-pag-1',
+          src: 'p\u00e1gina1.jpg',
+          caption: 'Página 1 de 3 — Capítulo 1: El Despertar en Cipher City',
+        };
+
+        return [
+          {
+            id: 'cap-1',
+            number: 1,
+            title: 'Capítulo 1: El Despertar en Cipher City',
+            status: 'Publicado',
+            summary:
+              'La Esfera del Destino altera la calma de Cipher City. Spilam entra en acción en combates sin escalas de poder mientras las primeras amenazas se manifiestan.',
+            pages: cap1Pages,
+          },
+          {
+            id: 'cap-2',
+            number: 2,
+            title: 'Capítulo 2: Choque de Energías',
+            status: 'Publicado',
+            summary:
+              'El choque entre la energía azul de Spilam y la furia carmesí de Synapse sacude el escenario en un duelo directo donde cada impacto marca el rumbo de la Temporada 1.',
+            pages: createSamplePages('CAP. 2: CHOQUE DE ENERGIAS', 3, 'ff2a4b'),
+          },
+          {
+            id: 'cap-3',
+            number: 3,
+            title: 'Capítulo 3: Sombras de Kore Citadel',
+            status: 'En progreso',
+            summary:
+              'La tensión sube en Kore Citadel con la presencia de adversarios acorazados y la influencia de Moira moviendo piezas clave alrededor de la Esfera del Destino.',
+            pages: createSamplePages('CAP. 3: KORE CITADEL', 3, '7dd3fc'),
+          },
+        ];
+      }
+
+      /**
+       * Carga los capítulos guardados en localStorage de forma segura.
+       */
+      function loadChapters() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const initial = getDefaultChapters();
+            saveChapters(initial);
+            return initial;
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            const initial = getDefaultChapters();
+            saveChapters(initial);
+            return initial;
+          }
+          return parsed;
+        } catch (err) {
+          console.error('Error al leer capítulos desde localStorage:', err);
+          return getDefaultChapters();
+        }
+      }
+
+      /**
+       * Guarda los capítulos en localStorage con manejo de errores de cuota.
+       */
+      function saveChapters(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          return true;
+        } catch (err) {
+          console.error('Error al guardar en localStorage:', err);
+          showStatusBanner(
+            'No se pudieron guardar todas las imágenes en localStorage (límite de espacio del navegador). La sesión actual sigue activa.',
+            'warn'
+          );
+          return false;
+        }
+      }
+
+      let chapters = loadChapters();
+      let activeChapterId = null;
+      let currentPageIndex = 0;
+      let fitByHeight = false;
+      let touchStartX = null;
+
+      // Referencias del DOM
+      const chaptersListEl = document.getElementById('chaptersList');
+      const heroChapterCountEl = document.getElementById('heroChapterCount');
+      const statusBannerEl = document.getElementById('statusBanner');
+      const statusBannerTextEl = document.getElementById('statusBannerText');
+      const closeStatusBannerBtn = document.getElementById('closeStatusBannerBtn');
+
+      const readerModalEl = document.getElementById('readerModal');
+      const readerChapterTitleEl = document.getElementById('readerChapterTitle');
+      const readerPageImgEl = document.getElementById('readerPageImg');
+      const readerPageCaptionEl = document.getElementById('readerPageCaption');
+      const pageIndicatorEl = document.getElementById('pageIndicator');
+      const prevPageBtn = document.getElementById('prevPageBtn');
+      const nextPageBtn = document.getElementById('nextPageBtn');
+      const closeReaderBtn = document.getElementById('closeReaderBtn');
+      const uploadPagesInput = document.getElementById('uploadPagesInput');
+      const toggleFitModeBtn = document.getElementById('toggleFitModeBtn');
+      const readerScrollAreaEl = document.getElementById('readerScrollArea');
+
+      const newChapterModalEl = document.getElementById('newChapterModal');
+      const newChapterFormEl = document.getElementById('newChapterForm');
+      const chapterTitleInputEl = document.getElementById('chapterTitleInput');
+      const chapterStatusSelectEl = document.getElementById('chapterStatusSelect');
+      const chapterSamplePagesInputEl = document.getElementById('chapterSamplePagesInput');
+      const chapterSummaryInputEl = document.getElementById('chapterSummaryInput');
+
+      function showStatusBanner(message, type) {
+        statusBannerEl.classList.remove(
+          'hidden',
+          'bg-cyanpulse/10',
+          'border-cyanpulse/30',
+          'text-cyanpulse',
+          'bg-amber-500/10',
+          'border-amber-400/30',
+          'text-amber-200'
+        );
+        if (type === 'warn') {
+          statusBannerEl.classList.add('bg-amber-500/10', 'border-amber-400/30', 'text-amber-200');
+        } else {
+          statusBannerEl.classList.add('bg-cyanpulse/10', 'border-cyanpulse/30', 'text-cyanpulse');
+        }
+        statusBannerTextEl.textContent = message;
+      }
+
+      function getStatusBadgeClasses(status) {
+        if (status === 'Publicado') {
+          return 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30';
+        }
+        if (status === 'En progreso') {
+          return 'bg-cyanpulse/15 text-cyanpulse border-cyanpulse/30';
+        }
+        return 'bg-crimsonflare/15 text-crimsonflare border-crimsonflare/30';
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      /**
+       * Renderiza la lista de capítulos de la Temporada 1.
+       */
+      function renderChapters() {
+        if (heroChapterCountEl) {
+          heroChapterCountEl.textContent = String(chapters.length);
+        }
+
+        chaptersListEl.innerHTML = '';
+
+        chapters.forEach((cap, idx) => {
+          const pageCount = Array.isArray(cap.pages) ? cap.pages.length : 0;
+          const badgeClass = getStatusBadgeClasses(cap.status);
+
+          const card = document.createElement('article');
+          card.className =
+            'rounded-3xl bg-surface border border-white/10 hover:border-cyanpulse/40 p-5 sm:p-6 transition flex flex-col md:flex-row md:items-center justify-between gap-5';
+
+          card.innerHTML = `
+            <div class="space-y-2 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-surface2 text-gray-200 border border-white/10">
+                  #${idx + 1}
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${badgeClass}">
+                  ${escapeHtml(cap.status || 'Publicado')}
+                </span>
+                <span class="text-xs text-gray-400">
+                  ${pageCount} ${pageCount === 1 ? 'página' : 'páginas'}
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                ${escapeHtml(cap.title)}
+              </h3>
+              <p class="text-sm text-gray-300 leading-relaxed">
+                ${escapeHtml(cap.summary)}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                data-open-chapter="${escapeHtml(cap.id)}"
+                class="w-full md:w-auto px-5 py-3 rounded-2xl bg-cyanpulse hover:bg-cyanpulse/90 text-obsidian font-display font-bold uppercase tracking-wide text-sm transition active:scale-95 cursor-pointer"
+              >
+                Abrir Visor
+              </button>
+            </div>
+          `;
+
+          const openBtn = card.querySelector('[data-open-chapter]');
+          openBtn.addEventListener('click', function () {
+            openReader(cap.id, 0);
+          });
+
+          chaptersListEl.appendChild(card);
+        });
+      }
+
+      /**
+       * Abre el visor interactivo para un capítulo específico.
+       */
+      function openReader(chapterId, pageIdx) {
+        const chapter = chapters.find((c) => c.id === chapterId);
+        if (!chapter) return;
+
+        if (!Array.isArray(chapter.pages) || chapter.pages.length === 0) {
+          chapter.pages = createSamplePages(chapter.title, 2, '00d4ff');
+          saveChapters(chapters);
+          renderChapters();
+        }
+
+        activeChapterId = chapter.id;
+        currentPageIndex = Math.max(0, Math.min(pageIdx || 0, chapter.pages.length - 1));
+        updateReaderView();
+        readerModalEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeReader() {
+        readerModalEl.classList.add('hidden');
+        document.body.style.overflow = '';
+        activeChapterId = null;
+      }
+
+      function updateReaderView() {
+        const chapter = chapters.find((c) => c.id === activeChapterId);
+        if (!chapter) return;
+
+        const total = chapter.pages.length;
+        currentPageIndex = Math.max(0, Math.min(currentPageIndex, total - 1));
+        const page = chapter.pages[currentPageIndex];
+
+        readerChapterTitleEl.textContent = chapter.title;
+        readerPageImgEl.src = page.src;
+        readerPageImgEl.alt = `${chapter.title} — Página ${currentPageIndex + 1}`;
+        readerPageCaptionEl.textContent =
+          page.caption || `Página ${currentPageIndex + 1} de ${total}`;
+        pageIndicatorEl.textContent = `Página ${currentPageIndex + 1} / ${total}`;
+
+        if (fitByHeight) {
+          readerPageImgEl.className =
+            'rounded-2xl border border-white/10 shadow-2xl transition-all duration-200 max-h-[72vh] w-auto max-w-full';
+          toggleFitModeBtn.textContent = 'Ajuste: Alto';
+        } else {
+          readerPageImgEl.className =
+            'rounded-2xl border border-white/10 shadow-2xl transition-all duration-200 max-w-2xl w-full h-auto';
+          toggleFitModeBtn.textContent = 'Ajuste: Ancho';
+        }
+
+        prevPageBtn.disabled = currentPageIndex <= 0;
+        nextPageBtn.disabled = currentPageIndex >= total - 1;
+        readerScrollAreaEl.scrollTop = 0;
+      }
+
+      function goToPrevPage() {
+        if (currentPageIndex > 0) {
+          currentPageIndex -= 1;
+          updateReaderView();
+        }
+      }
+
+      function goToNextPage() {
+        const chapter = chapters.find((c) => c.id === activeChapterId);
+        if (chapter && currentPageIndex < chapter.pages.length - 1) {
+          currentPageIndex += 1;
+          updateReaderView();
+        }
+      }
+
+      /**
+       * Lee archivos de imagen subidos desde el dispositivo y los agrega al capítulo activo.
+       */
+      function handleFileUpload(event) {
+        const files = Array.from(event.target.files || []);
+        if (!files.length || !activeChapterId) return;
+
+        const chapter = chapters.find((c) => c.id === activeChapterId);
+        if (!chapter) return;
+
+        const readPromises = files.map((file, index) => {
+          return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              resolve({
+                id: `custom-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 6)}`,
+                src: e.target.result,
+                caption: `Página subida: ${file.name}`,
+              });
+            };
+            reader.onerror = function () {
+              resolve(null);
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+
+        Promise.all(readPromises).then((uploadedPages) => {
+          const validPages = uploadedPages.filter(Boolean);
+          if (!validPages.length) return;
+
+          const previousLength = chapter.pages.length;
+          chapter.pages = chapter.pages.concat(validPages);
+          currentPageIndex = previousLength;
+
+          saveChapters(chapters);
+          renderChapters();
+          updateReaderView();
+          showStatusBanner(
+            `Se agregaron ${validPages.length} ${validPages.length === 1 ? 'página' : 'páginas'} a "${chapter.title}".`,
+            'info'
+          );
+          event.target.value = '';
+        });
+      }
+
+      // Modal de nuevo capítulo
+      function openNewChapterModal() {
+        chapterTitleInputEl.value = '';
+        chapterSummaryInputEl.value = '';
+        chapterStatusSelectEl.value = 'Publicado';
+        chapterSamplePagesInputEl.value = '3';
+        newChapterModalEl.classList.remove('hidden');
+        setTimeout(() => chapterTitleInputEl.focus(), 50);
+      }
+
+      function closeNewChapterModal() {
+        newChapterModalEl.classList.add('hidden');
+      }
+
+      newChapterFormEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = chapterTitleInputEl.value.trim();
+        const summary = chapterSummaryInputEl.value.trim();
+        const status = chapterStatusSelectEl.value;
+        const sampleCount = Math.max(1, Math.min(12, parseInt(chapterSamplePagesInputEl.value, 10) || 3));
+
+        if (!title || !summary) return;
+
+        const newCap = {
+          id: `cap-${Date.now()}`,
+          number: chapters.length + 1,
+          title: title,
+          status: status,
+          summary: summary,
+          pages: createSamplePages(title.toUpperCase(), sampleCount, '00d4ff'),
+        };
+
+        chapters.push(newCap);
+        saveChapters(chapters);
+        renderChapters();
+        closeNewChapterModal();
+        showStatusBanner(`Capítulo "${title}" añadido a la Temporada 1.`, 'info');
+      });
+
+      document.getElementById('resetChaptersBtn').addEventListener('click', function () {
+        chapters = getDefaultChapters();
+        saveChapters(chapters);
+        renderChapters();
+        showStatusBanner('Se restauraron los capítulos base de la Temporada 1.', 'info');
+      });
+
+      document.getElementById('heroReadFirstBtn').addEventListener('click', function () {
+        if (chapters.length > 0) {
+          openReader(chapters[0].id, 0);
+        }
+      });
+
+      document.getElementById('addChapterBtn').addEventListener('click', openNewChapterModal);
+      document.getElementById('openNewChapterNavBtn').addEventListener('click', openNewChapterModal);
+      document.getElementById('openNewChapterMobileBtn').addEventListener('click', openNewChapterModal);
+      document.getElementById('closeNewChapterModalBtn').addEventListener('click', closeNewChapterModal);
+      document.getElementById('cancelNewChapterBtn').addEventListener('click', closeNewChapterModal);
+
+      closeStatusBannerBtn.addEventListener('click', function () {
+        statusBannerEl.classList.add('hidden');
+      });
+
+      closeReaderBtn.addEventListener('click', closeReader);
+      prevPageBtn.addEventListener('click', goToPrevPage);
+      nextPageBtn.addEventListener('click', goToNextPage);
+      uploadPagesInput.addEventListener('change', handleFileUpload);
+
+      toggleFitModeBtn.addEventListener('click', function () {
+        fitByHeight = !fitByHeight;
+        updateReaderView();
+      });
+
+      // Navegación por teclado dentro del lector
+      document.addEventListener('keydown', function (e) {
+        if (!readerModalEl.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') {
+            goToPrevPage();
+          } else if (e.key === 'ArrowRight') {
+            goToNextPage();
+          } else if (e.key === 'Escape') {
+            closeReader();
+          }
+        } else if (!newChapterModalEl.classList.contains('hidden')) {
+          if (e.key === 'Escape') {
+            closeNewChapterModal();
+          }
+        }
+      });
+
+      // Gestos táctiles para cambiar de página en móviles
+      readerScrollAreaEl.addEventListener(
+        'touchstart',
+        function (e) {
+          if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+          }
+        },
+        { passive: true }
+      );
+
+      readerScrollAreaEl.addEventListener(
+        'touchend',
+        function (e) {
+          if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          const diffX = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(diffX) > 60) {
+            if (diffX < 0) {
+              goToNextPage();
+            } else {
+              goToPrevPage();
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      // Renderizado inicial
+      renderChapters();
+    })();
+  </script>
+<button id="btn-autor-ps" type="button" style="background:#0ea5e9;color:#f3f4f6;border:1px solid #38bdf8;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;margin:12px;">Autor Jean Carlos</button>
+
+<div id="modal-autor-ps" style="display:none;position:fixed;inset:0;background:rgba(10,12,16,0.9);justify-content:center;align-items:center;padding:16px;z-index:9999;">
+  <div style="position:relative;background:#0a0c10;color:#f3f4f6;border:1px solid #1f2937;border-top:3px solid #0ea5e9;border-radius:12px;max-width:440px;width:100%;padding:24px;line-height:1.5;">
+    <button id="cerrar-autor-ps" type="button" style="position:absolute;top:12px;right:12px;background:transparent;color:#9ca3af;border:none;font-size:18px;cursor:pointer;">✕</button>
+    <h3 style="margin:0 0 12px;color:#38bdf8;">Autor Jean Carlos · POWER SPHERE</h3>
+    <p style="margin:6px 0;"><strong>Creador:</strong> Jean Carlos</p>
+    <p style="margin:6px 0;"><strong>Ciudad:</strong> Maracaibo, Venezuela</p>
+    <p style="margin:12px 0 0;color:#d1d5db;">
+      <strong>POWER SPHERE</strong> es una historia shonen en desarrollo con lore, peleas y poderes, ambientada en lugares como <strong>Cipher City</strong>, con personajes como <strong>Spilam</strong>, <strong>Synapse</strong> y <strong>Aegis</strong>.
+    </p>
+  </div>
+</div>
+
+<script>
+  const btnAbrir = document.getElementById("btn-autor-ps");
+  const btnCerrar = document.getElementById("cerrar-autor-ps");
+  const modal = document.getElementById("modal-autor-ps");
+
+  btnAbrir.addEventListener("click", () => {
+    modal.style.display = "flex";
+  });
+
+  btnCerrar.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+</script>
+</body>
+</html>
